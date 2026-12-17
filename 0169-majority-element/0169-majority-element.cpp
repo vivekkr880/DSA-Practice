@@ -1,21 +1,42 @@
-class Solution {
-public:
-    int majorityElement(vector<int>& nums) {
-        int count = 0;
-        int candidate = 0;
+// T.C=0(n2)
 
-        for (int num : nums) {
-            if (count == 0) {
-                candidate = num;
+// class Solution {
+// public:
+//     int majorityElement(vector<int>& nums) {
+//     int n=nums.size();
+//     int freq=0;
+//     for(int val:nums){
+//         for(int el:nums){
+//             if(val==el){
+//             freq++;}
+//             }
+//             if(freq > n/2){
+//                 return val;
+//             }
+//         }
+//         return -1;
+//     }
+// };
+
+// T.C=0(nlogn)
+class Solution{
+    public:
+     int majorityElement(vector<int>& nums){
+        int n=nums.size();
+        sort(nums.begin(),nums.end());//sort the array
+        int freq=1,ans=nums[0];       //freq count
+        for(int i=1;i<n;i++){
+            if(nums[i]==nums[i-1]){
+                freq++;
             }
-
-            if (num == candidate) {
-                count++;
-            } else {
-                count--;
+            else{
+                freq=1;
+                ans=nums[i];
+            }
+            if(freq > n/2){
+                return ans;
             }
         }
-
-        return candidate;
-    }
+       return ans;
+     }
 };

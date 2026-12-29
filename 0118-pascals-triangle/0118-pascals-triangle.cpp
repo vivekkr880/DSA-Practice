@@ -4,16 +4,16 @@ public:
         
         vector<vector<int>> result;
 
-        for (int row = 1; row <= numRows; row++) {
+        for (int i = 1; i<= numRows; i++) {
             
             vector<int> ansRow;
             long long ans = 1;
 
             ansRow.push_back(1);
 
-            for (int col = 1; col < row; col++) {
-                ans = ans * (row - col);
-                ans = ans / col;
+            for (int j = 1; j < i; j++) {
+                ans = ans * (i - j);
+                ans = ans / j;
 
                 ansRow.push_back(ans);
             }
